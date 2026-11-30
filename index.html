@@ -405,7 +405,7 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
       shows: [{ items: Array.from({ length: 20 }, (_, i) => `brd/brd-${String(i + 1).padStart(2, '0')}.webp`) }],
       lead: { type: 'video', src: 'brd/brd-video.mp4' },
       // presentation: 51 pages at 16:9, videos placed in % of the page (left, top, width, height)
-      deck: { pages: 51, dir: 'pres', videos: {
+      deck: { pages: 52, dir: 'pres', videos: {
         45: [['pj_testwan', 1.47, 13.06, 44.17, 78.52], ['insetti_09', 48.74, 4.91, 53.33, 94.81]],
         46: [['insetti_37', -3.11, 4.91, 53.33, 94.81], ['insetti_43', 48.74, 4.91, 53.33, 94.81]],
         47: [['pj_testwan', 1.47, 13.06, 44.17, 78.52], ['insetti_09', 48.74, 4.91, 53.33, 94.81], ['tdmovie_6', 16.67, 20.37, 66.67, 59.26]] } },
@@ -439,9 +439,9 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
         ] },        { sec: [
           [{ note: T('Credits', 'Credits'), c: '1 / 13' }],
           [{ spec: [
-          [T('Team and contributions', 'Team e contributi'), T('Angela Deda, concept, research, visual system and real-time development. Riccardo Bazzoni, sound design.', 'Angela Deda, concept, ricerca, sistema visivo e sviluppo real-time. Riccardo Bazzoni, sound design.')],
+          [T('Team and contributions', 'Team e contributi'), T('Angela Deda, concept, research, visual system and real-time development. Riccardo Bazzoni, sound design. Gabriele Ginnaneschi and Matteo Amerena, hardware development support.', 'Angela Deda, concept, ricerca, sistema visivo e sviluppo real-time. Riccardo Bazzoni, sound design. Gabriele Ginnaneschi e Matteo Amerena, supporto allo sviluppo hardware.')],
           [T('Personal contribution', 'Contributo personale'), T('Concept and scientific research; prompts and AI workflows in ComfyUI; selection and editing of images and videos; real-time system in TouchDesigner; Geiger tube integration and thermal printing; set-up of the installation for fuse* Open Studio 2026.', 'Concept e ricerca scientifica; prompt e workflow AI in ComfyUI; selezione e rielaborazione di immagini e video; sistema real-time in TouchDesigner; integrazione dei tubi Geiger e della stampa termica; allestimento dell’installazione per fuse* Open Studio 2026.')],
-          [T('Supervision / Mentoring', 'Supervisione / Mentoring'), T('Matteo Salsi, Mattia Carretti, fuse*', 'Matteo Salsi, Mattia Carretti, fuse*')],
+          [T('Supervision / Mentoring', 'Supervisione / Mentoring'), 'Matteo Salsi, Mattia Carretti'],
           ], c: '1 / 13' }],
         ] },
       ],
@@ -534,6 +534,7 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
           [T('System', 'Sistema'), T('Microcomputer, software written for the work', 'Microcomputer, software scritto per l’opera')],
           [T('Outputs', 'Uscite'), T('Screen, sound, thermal print, video', 'Schermo, suono, stampa termica, video')],
           [T('Sound design', 'Sound design'), 'Riccardo Bazzoni'],
+          [T('Hardware', 'Hardware'), T('Development support: Gabriele Ginnaneschi, Matteo Amerena', 'Supporto allo sviluppo: Gabriele Ginnaneschi, Matteo Amerena')],
           [T('Images', 'Immagini'), T('AI-generated with ComfyUI, selected and edited by me, the same as the visual system', 'Generate con AI in ComfyUI, selezionate e rielaborate da me, le stesse del visual system')],
         ], c: '7 / 13' }],
       [{ note: T('Digital version, images and visual system: <a href="#brd" style="color: var(--fg)">Biologia Surreale del Danno</a>',
@@ -563,8 +564,8 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
        { img: 'brd/setup/os-corner.jpg', c: '7 / 13' }],
     ] },
       [{ spec: [
-        [T('Team and contributions', 'Team e contributi'), T('Angela Deda, concept, research, visual system and real-time development. Riccardo Bazzoni, sound design.', 'Angela Deda, concept, ricerca, sistema visivo e sviluppo real-time. Riccardo Bazzoni, sound design.')],
-        [T('Supervision / Mentoring', 'Supervisione / Mentoring'), T('Matteo Salsi, Mattia Carretti, fuse*', 'Matteo Salsi, Mattia Carretti, fuse*')],
+        [T('Team and contributions', 'Team e contributi'), T('Angela Deda, concept, research, visual system and real-time development. Riccardo Bazzoni, sound design. Gabriele Ginnaneschi and Matteo Amerena, hardware development support.', 'Angela Deda, concept, ricerca, sistema visivo e sviluppo real-time. Riccardo Bazzoni, sound design. Gabriele Ginnaneschi e Matteo Amerena, supporto allo sviluppo hardware.')],
+        [T('Supervision / Mentoring', 'Supervisione / Mentoring'), 'Matteo Salsi, Mattia Carretti'],
       ], c: '1 / 13' }],
       [{ note: T('fuse* Open Studio, 2026. R&D research project, internship at fuse*', 'fuse* Open Studio, 2026. Progetto di ricerca R&D, stage presso fuse*'), c: '1 / 13' }],
       ],
