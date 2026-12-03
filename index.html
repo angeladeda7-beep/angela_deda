@@ -113,6 +113,21 @@ body.listing .cube-ctl, body.listing #stats, body.listing #coord { visibility: h
 .tbl tr.link:hover td { background: var(--surface); }
 .scroll { overflow-x: auto; }
 @media (max-width: 640px) { .tbl .hide-s { display: none; } }
+/* experience detail: bottom sheet sliding up */
+#xs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--bg); color: var(--fg); border-top: 1px solid var(--fg); max-height: 72vh; overflow-y: auto; overscroll-behavior: contain;
+  padding: 18px max(16px, env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  transform: translateY(100%); visibility: hidden; transition: transform .5s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .5s; }
+#xs.on { transform: none; visibility: visible; transition: transform .5s cubic-bezier(.2, .8, .2, 1), visibility 0s; }
+#xs .xs-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 14px; }
+#xs h3 { font: 500 13px/1.3 var(--sans-m); margin: 0; text-transform: uppercase; letter-spacing: .02em; }
+#xs .xs-meta div { margin-bottom: 2px; }
+#xs .xs-body { max-width: 68ch; }
+#xs .xs-body p { margin: 0 0 9px; text-align: justify; hyphens: none; }
+#xs button { font: inherit; background: none; border: 0; padding: 0; color: var(--muted); cursor: pointer; }
+#xs button:hover, #xs a:hover { color: var(--fg); }
+#xs a { color: var(--muted); text-decoration: none; }
+@media (prefers-reduced-motion: reduce) { #xs, #xs.on { transition: none; } }
+#exp-body tr.on td { background: var(--surface); }
 
 /* pages */
 .page { padding-top: 24px; display: grid; gap: 56px; }
@@ -789,12 +804,91 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
   /* ---------- tables ---------- */
   document.getElementById('list-body').innerHTML = P.map(p =>
     `<tr class="link" data-go="${p.id}"><td><a href="#${p.id}">${p.title}</a></td><td class="hide-s">${p.role}</td><td class="hide-s">${p.client}</td><td>${p.year}</td></tr>`).join('');
-  // Rinascente stays in the experience list but has no project page
-  const rinascenteExp = { year: '2025', role: 'Set Designer', client: 'La Rinascente × Dentsu', city: 'Milano' };
-  const szExp = { id: 'novantadieci', year: '2024', role: 'Graphic Designer', client: 'SZ Studio', city: 'Milano' };
-  document.getElementById('exp-body').innerHTML = [{ year: '2026', role: 'Creative Technologist', client: 'fuse*', city: '' }, byId.ldf, rinascenteExp, szExp, byId.voilap].filter(Boolean).map(p => p.id
-    ? `<tr class="link" data-go="${p.id}"><td>${p.year}</td><td><a href="#${p.id}">${p.role}</a></td><td class="hide-s">${p.client}</td><td class="hide-s">${p.city}</td></tr>`
-    : `<tr><td>${p.year}</td><td>${p.role}</td><td class="hide-s">${p.client}</td><td class="hide-s">${p.city}</td></tr>`).join('');
+  // Experience list: every row opens a bottom sheet with the details (from the CV)
+  const P2 = (en, it) => en.map((x, k) => `<p>${T(x, it[k])}</p>`).join('');
+  const EXP = [
+    { year: '2026', role: 'Creative Technologist', client: 'fuse*', city: 'Modena',
+      when: T('2026, present', '2026, in corso'), head: 'Junior Visual Designer & Creative Technologist',
+      body: P2([
+        'Visual, creative and design development of the studio’s artworks and projects, translating artistic concepts into visual experiences.',
+        'High quality visual content through computer graphics, motion design, generative graphics tools and real-time visual systems (TouchDesigner).',
+        'Graphic assets, animations, storyboards, mockups, renderings and project documents (concept and design documents) for artworks, installations and performances.',
+        'Graphic interfaces and content built with real-time systems, AI tools and emerging creative technologies; contribution to the studio’s visual production workflows and methods.',
+        'Graphic and multimedia content for the studio’s communication: website, social media, press kits, publications, presentations, exhibitions and conferences.',
+        'Artistic and technological research, exploring new visual languages, creative tools and emerging technologies.',
+        'Planning and development of activities with the Artistic Director and the Project Managers, with growing autonomy over the visual side of each project.'
+      ], [
+        'Sviluppo visivo, creativo e progettuale delle opere e dei progetti dello studio, traducendo i concept artistici in esperienze visive.',
+        'Contenuti visivi di alta qualità attraverso computer grafica, motion design, strumenti di grafica generativa e sistemi visivi real-time (TouchDesigner).',
+        'Asset grafici, animazioni, storyboard, mockup, rendering e documenti di progetto (concept e design document) per opere, installazioni e performance.',
+        'Interfacce grafiche e contenuti realizzati con sistemi real-time, strumenti AI e tecnologie creative emergenti; contributo ai flussi e ai metodi di produzione visiva dello studio.',
+        'Contenuti grafici e multimediali per la comunicazione dello studio: sito, social, press kit, pubblicazioni, presentazioni, mostre e conferenze.',
+        'Ricerca artistica e tecnologica, esplorando nuovi linguaggi visivi, strumenti creativi e tecnologie emergenti.',
+        'Pianificazione e sviluppo delle attività con il Direttore Artistico e i Project Manager, con autonomia crescente sulla parte visiva dei progetti.'
+      ]) },
+    { year: '2025/26', role: 'Junior Art Director', client: 'LDF Studio', city: 'Milano', go: 'ldf',
+      when: '2025/26', head: 'Junior Art Director, LDF Studio',
+      body: P2([
+        'Art direction for branding and communication, working with the creative direction from concept to final output on visual identities, campaigns and digital assets for client projects.',
+        'Design systems, layouts and content for print and digital channels.'
+      ], [
+        'Art direction per branding e comunicazione, accanto alla direzione creativa dal concept all’esecutivo su identità visive, campagne e contenuti digitali per i clienti dello studio.',
+        'Sistemi grafici, impaginati e contenuti per canali stampa e digitali.'
+      ]) },
+    { year: '2025', role: 'Set Designer', client: 'La Rinascente × Dentsu', city: 'Milano',
+      when: T('2025, January to March season', '2025, stagione gennaio marzo'), head: T('Set design & installation for La Rinascente', 'Set design e installazione per La Rinascente'),
+      body: P2([
+        'Selected to design and produce a site-specific installation for La Rinascente’s seasonal window displays, in collaboration with Dentsu.',
+        'Full ownership of the project, from concept and set design to prototyping, production and on-site installation for the January to March season.'
+      ], [
+        'Selezionata per progettare e realizzare un’installazione site-specific per le vetrine stagionali de La Rinascente, in collaborazione con Dentsu.',
+        'Gestione completa del progetto, dal concept e dal set design alla prototipazione, alla produzione e al montaggio in vetrina per la stagione gennaio marzo.'
+      ]) },
+    { year: '2024', role: 'Graphic Designer', client: 'SZ Studio', city: 'Milano', go: 'novantadieci',
+      when: '2024', head: 'Graphic Designer, SZ Studio',
+      body: P2([
+        'Graphic design and video for the studio’s clients, including the catalogue video for 9010: motion design, lighting and content for social channels.'
+      ], [
+        'Grafica e video per i clienti dello studio, tra cui il video catalogo per 9010: motion design, luci e contenuti per i canali social.'
+      ]) },
+    { year: '2024', role: 'Art Director', client: T('VGN Studio for Voilap', 'VGN Studio per Voilap'), city: 'Milano', go: 'voilap',
+      when: T('2024, Milan Design Week', '2024, Milano Design Week'), head: T('Visual identity for Voilap Digital SpA, Brera Design District', 'Identità visiva per Voilap Digital SpA, Brera Design District'),
+      body: P2([
+        'Art direction and curation of the brand and store’s visual identity for Milan Design Week.',
+        'A site-specific visual installation, motion design pieces and coordinated print and digital content.'
+      ], [
+        'Art direction e cura dell’identità visiva del brand e dello store per la Milano Design Week.',
+        'Un’installazione visiva site-specific, pezzi di motion design e contenuti coordinati per stampa e digitale.'
+      ]) }
+  ].filter(p => !p.go || byId[p.go]);
+  document.getElementById('exp-body').innerHTML = EXP.map((p, k) =>
+    `<tr class="link" data-exp="${k}" tabindex="0" role="button" aria-haspopup="dialog"><td>${p.year}</td><td>${p.role}</td><td class="hide-s">${p.client}</td><td class="hide-s">${p.city}</td></tr>`).join('');
+  const xs = document.createElement('aside');
+  xs.id = 'xs'; xs.setAttribute('role', 'dialog'); xs.setAttribute('aria-modal', 'false'); xs.setAttribute('aria-label', 'Experience');
+  document.body.appendChild(xs);
+  let xsRow = null;
+  const xsClose = () => { xs.classList.remove('on'); if (xsRow) { xsRow.classList.remove('on'); xsRow = null; } };
+  const xsOpen = row => {
+    const p = EXP[+row.dataset.exp];
+    if (xsRow) xsRow.classList.remove('on');
+    xsRow = row; row.classList.add('on');
+    xs.innerHTML = `<div class="xs-top"><h3>${p.client}</h3><button type="button" data-xs-close>${T('Close', 'Chiudi')} ×</button></div>
+      <div class="grid"><div class="c-3 s xs-meta"><div>${p.when}</div><div>${p.city}</div>${p.go ? `<div style="margin-top:10px"><a href="#${p.go}">${T('See the project', 'Vedi il progetto')} →</a></div>` : ''}</div>
+      <div class="c-9"><div class="xs-body"><p style="font-family:var(--sans-m);font-weight:500">${p.head}</p>${p.body}</div></div></div>`;
+    xs.scrollTop = 0;
+    requestAnimationFrame(() => xs.classList.add('on'));
+  };
+  document.addEventListener('click', e => {
+    const row = e.target.closest('#exp-body tr[data-exp]');
+    if (row) { (xsRow === row && xs.classList.contains('on')) ? xsClose() : xsOpen(row); return; }
+    if (e.target.closest('[data-xs-close]') || (xs.classList.contains('on') && !e.target.closest('#xs'))) xsClose();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && xs.classList.contains('on')) xsClose();
+    const row = e.target.closest && e.target.closest('#exp-body tr[data-exp]');
+    if (row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); xsOpen(row); }
+  });
+  addEventListener('hashchange', xsClose);
   document.addEventListener('click', e => { const r = e.target.closest('tr[data-go]'); if (r && !e.target.closest('a')) location.hash = r.dataset.go; });
 
   /* ---------- project page ---------- */
