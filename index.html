@@ -486,6 +486,11 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
       editorial: [
         [{ text: T('A personal research project, ongoing since 2026. Ginkgo is a lineage of plants about 290 million years old, almost extinct in the wild and saved by people. In every cell of its leaves live the chloroplasts: once free bacteria, now “citizens” of the cell, with a DNA of their own made of 156,988 letters, the plastome. The video moves across scales, and every scale is real data.',
                  'Una ricerca personale, in corso dal 2026. Il Ginkgo è una linea di piante vecchia circa 290 milioni di anni, quasi estinta in natura e salvata dall’uomo. In ogni cellula delle sue foglie vivono i cloroplasti: in origine batteri liberi, oggi “cittadini” della cellula, con un loro DNA di 156.988 lettere, il plastoma. Il video attraversa le scale, e ogni scala è un dato reale.'), c: '1 / 7' }],
+        // main pieces: the film, the stories and the posts
+        [{ video: 'gk/gk-plastoma.mp4', ratio: '16 / 9', c: '1 / 13' }],
+        { cols: '0.5625fr 0.8fr 0.8fr', items: [{ video: 'gk/gk-storie.mp4', ratio: '9 / 16' }, { img: 'gk/gk-post-01.jpg' }, { img: 'gk/gk-post-15.jpg' }] },
+        { cols: '1fr 1fr 1fr 1fr', items: [{ img: 'gk/gk-post-03.jpg' }, { img: 'gk/gk-post-05.jpg' }, { img: 'gk/gk-post-06.jpg' }, { img: 'gk/gk-post-10.jpg' }] },
+        { cols: '1fr 1fr', items: [{ img: 'gk/gk-post-13.jpg' }, { img: 'gk/gk-post-14.jpg' }] },
         [{ spec: [
           [T('Letter', 'Lettera'), T('The plastome, the 156,988 bases of the chloroplast genome (NC_016986.1), one point per base.', 'Il plastoma, le 156.988 basi del genoma del cloroplasto (NC_016986.1), un punto per base.')],
           [T('Cell', 'Cellula'), T('Micrographs of chloroplasts.', 'Micrografie di cloroplasti.')],
@@ -499,7 +504,12 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
         { cols: '1.663fr 1.471fr', items: [{ img: 'gk/gk-cloud.jpg' }, { img: 'gk/gk-sphere.jpg' }] },
         [{ img: 'gk/gk-strip.jpg', c: '1 / 13' }],
         [{ img: 'gk/gk-coil.jpg', c: '1 / 13' }],
-        [{ note: T('Every image is drawn from the real sequence of the Ginkgo biloba chloroplast. Work in progress.', 'Ogni immagine è disegnata dalla sequenza reale del cloroplasto di Ginkgo biloba. Lavoro in corso.'), c: '1 / 13' }],
+        [{ spec: [
+          [T('Data', 'Dati'), T('Plastome NC_016986.1 (NCBI). GBIF.org, Ginkgo biloba occurrences by year (CC0 / CC BY). Paleobiology Database, Ginkgoales occurrences (CC BY 4.0). NASA Goddard SVS, MODIS land cover (Boston University).', 'Plastoma NC_016986.1 (NCBI). GBIF.org, occorrenze di Ginkgo biloba per anno (CC0 / CC BY). Paleobiology Database, occorrenze di Ginkgoales (CC BY 4.0). NASA Goddard SVS, MODIS land cover (Boston University).')],
+          [T('Images', 'Immagini'), T('Wikimedia Commons: PigeonShaman, Wilfredor, Mjolk1 (CC0); Kelvinsong (CC BY 3.0); Breygina, Klimenko, Schekaleva (CC BY 4.0); Siebold and Zuccarini, Flora Japonica, and the drawing after Hirase, Encyclopaedia Britannica 1911 (public domain).', 'Wikimedia Commons: PigeonShaman, Wilfredor, Mjolk1 (CC0); Kelvinsong (CC BY 3.0); Breygina, Klimenko, Schekaleva (CC BY 4.0); Siebold e Zuccarini, Flora Japonica, e il disegno da Hirase, Encyclopaedia Britannica 1911 (pubblico dominio).')],
+          [T('Archive films', 'Film d’archivio'), T('Prelinger Archives: Bee City (1951), Gift of Green (1946), Seasonal Changes in Trees (1949).', 'Prelinger Archives: Bee City (1951), Gift of Green (1946), Seasonal Changes in Trees (1949).')]
+        ], c: '1 / 13' }],
+        [{ note: T('Concept, code and editing by me. Work in progress.', 'Concept, codice e montaggio miei. Lavoro in corso.'), c: '1 / 13' }],
       ] },
     { id: 'cs', file: 'CS', y: '2025', year: '2025', client: T('Thesis, NABA', 'Tesi, NABA'), city: '',
       role: T('Concept, editorial design, film', 'Concept, progettazione editoriale, film'), title: 'Coscienza Sintetica',
@@ -1013,7 +1023,7 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
     [...['04', '06', '08', '09', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27'].map(n => ({ i: `vv/img-${n}.jpg` })), { v: 'hv/h8', r: 16 / 9 }, { v: 'vv/v01', r: 16 / 9 }, { v: 'vv/v03', r: 1024 / 1280 }, { v: 'vv/v05', r: 1 }, { v: 'vv/v07', r: 900 / 1280 },
       { v: 'vv/v10', r: 16 / 9 }, { v: 'vv/v12', r: 448 / 640 }, { v: 'vv/v14', r: 716 / 1280 }, { v: 'vv/v16', r: 360 / 640 }, { v: 'vv/v28', r: 480 / 848 }, { v: 'vv/v30', r: 720 / 1280 }].map(x => ({ ...x, p: 'voilap' })),
     [{ m: 'va/va-m2.mp4' }, { m: 'va/va-m3.mp4' }, { m: 'va/va-reel.mp4' }].map(x => ({ ...x, p: 'va' })),
-    [{ i: 'gk/gk-cover.jpg' }, { i: 'gk/gk-scales.jpg' }, { i: 'gk/gk-cloud.jpg' }, { i: 'gk/gk-sphere.jpg' }, { i: 'gk/gk-strip.jpg' }, { i: 'gk/gk-coil.jpg' }, { m: 'gk/gk-reel.mp4' }].map(x => ({ ...x, p: 'gk' })),
+    [{ m: 'gk/gk-plastoma.mp4' }, { m: 'gk/gk-storie.mp4' }, ...['01', '03', '05', '06', '10', '13', '14', '15'].map(n => ({ i: `gk/gk-post-${n}.jpg` })), { i: 'gk/gk-cover.jpg' }, { i: 'gk/gk-scales.jpg' }, { i: 'gk/gk-cloud.jpg' }, { i: 'gk/gk-sphere.jpg' }, { i: 'gk/gk-strip.jpg' }, { i: 'gk/gk-coil.jpg' }, { m: 'gk/gk-reel.mp4' }].map(x => ({ ...x, p: 'gk' })),
     [{ m: 'pm/pm-video.mp4', p: 'pm' }],
     [...nums(9).map(k => ({ i: `oref/oref-${p2(k)}.jpg` })), ...nums(4).map(k => ({ i: `arc/ref-${k}.jpg` }))].map(x => ({ ...x, p: 'refugio' })),
     [...nums(20).map(k => ({ i: `moa/moa-${54 + k}.jpg` })), ...[1, 3, 5, 8, 10, 12, 14, 15, 17, 20, 21, 22].map(k => ({ i: `moa/a-${k}.jpg` })), ...[2, 4, 7, 9, 11, 16, 18, 20, 21, 24, 27, 28].map(k => ({ i: `moa/b-${k}.jpg` }))].map(x => ({ ...x, p: 'moa' })),
