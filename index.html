@@ -284,7 +284,7 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
     <div id="list" hidden>
       <div class="scroll">
         <table class="tbl">
-          <thead><tr><th><span lang="en">Project</span><span lang="it">Progetto</span></th><th class="hide-s"><span lang="en">Role</span><span lang="it">Ruolo</span></th><th class="hide-s">Client</th><th><span lang="en">Year</span><span lang="it">Anno</span></th></tr></thead>
+          <thead><tr><th><span lang="en">Project</span><span lang="it">Progetto</span></th><th class="hide-s"><span lang="en">Role</span><span lang="it">Ruolo</span></th><th><span lang="en">Year</span><span lang="it">Anno</span></th></tr></thead>
           <tbody id="list-body"></tbody>
         </table>
       </div>
@@ -411,7 +411,7 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
 
   // ordered by interest for a visitor: most recent tech work first
   const P = [
-    { id: 'brd', file: 'BRD', y: '2026', year: '2026', client: T('Research project, internship at fuse*', 'Progetto di ricerca, stage presso fuse*'), city: '',
+    { id: 'brd', file: 'BRD', y: '2026', year: '2026', client: T('R&D project, fuse*', 'Progetto R&D, fuse*'), city: '',
       role: 'Creative Technologist', title: 'Biologia Surreale del Danno, γH2AX',
       covers: ['brd/brd-01.webp', 'brd/brd-05.webp', 'brd/brd-09.webp', 'brd/brd-13.webp', 'brd/brd-18.webp'],
       text: T('A research and development (R&D) project carried out during my internship at fuse*. It explores radiation damage at two scales, a cell and an organism, at the moment the damage can no longer be repaired: black and white turns to colour as stability is lost.',
@@ -469,8 +469,8 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
       tags: ['Editorial design', 'Almanac', 'AI', 'Speculative botany'],
       order: ['editorial'],
       editorial: [
-        [{ text: T('An almanac of extraterrestrial plants, the editorial offshoot of Vivaio Apocrifo, a UX/UI project: an online nursery of plants that do not exist, collected on four invented planets, Velaria, Sàlvera, Ecòlia, Lètea, where the plants are not bought but adopted and grown. The almanac takes the specimens off the screen and turns them into a printed herbarium: photographs on black, engraved plates, numbered tables, sewn by hand with the binding in view.',
-                 'Un almanacco sulle piante extraterrestri, il distaccamento editoriale di Vivaio Apocrifo, un progetto UX/UI: un vivaio online di piante che non esistono, raccolte su quattro pianeti inventati, Velaria, Sàlvera, Ecòlia, Lètea, dove le piante non si comprano ma si adottano e si coltivano. L’almanacco porta gli esemplari fuori dallo schermo e li trasforma in un erbario stampato: fotografie su nero, tavole incise, tavole numerate, cucito a mano con la legatura a vista.'), c: '1 / 6' },
+        [{ text: T('A personal project, ongoing since 2026: an almanac of extraterrestrial plants, the editorial offshoot of Vivaio Apocrifo, a UX/UI project: an online nursery of plants that do not exist, collected on four invented planets, Velaria, Sàlvera, Ecòlia, Lètea, where the plants are not bought but adopted and grown. The almanac takes the specimens off the screen and turns them into a printed herbarium: photographs on black, engraved plates, numbered tables, sewn by hand with the binding in view.',
+                 'Un progetto personale, in corso dal 2026: un almanacco sulle piante extraterrestri, il distaccamento editoriale di Vivaio Apocrifo, un progetto UX/UI: un vivaio online di piante che non esistono, raccolte su quattro pianeti inventati, Velaria, Sàlvera, Ecòlia, Lètea, dove le piante non si comprano ma si adottano e si coltivano. L’almanacco porta gli esemplari fuori dallo schermo e li trasforma in un erbario stampato: fotografie su nero, tavole incise, tavole numerate, cucito a mano con la legatura a vista.'), c: '1 / 6' },
          { video: 'va/va-m2.mp4', ratio: '1 / 1', c: '7 / 13' }],
         // showreel: hard cuts through every book image
         [{ video: 'va/va-reel.mp4', ratio: '16 / 9', c: '1 / 13' }],
@@ -484,8 +484,8 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
       tags: ['Data visualization', 'Real-time', 'Genome', 'Botany'],
       order: ['editorial'],
       editorial: [
-        [{ text: T('Ginkgo is a lineage of plants about 290 million years old, almost extinct in the wild and saved by people. In every cell of its leaves live the chloroplasts: once free bacteria, now “citizens” of the cell, with a DNA of their own made of 156,988 letters, the plastome. The video moves across scales, and every scale is real data.',
-                 'Il Ginkgo è una linea di piante vecchia circa 290 milioni di anni, quasi estinta in natura e salvata dall’uomo. In ogni cellula delle sue foglie vivono i cloroplasti: in origine batteri liberi, oggi “cittadini” della cellula, con un loro DNA di 156.988 lettere, il plastoma. Il video attraversa le scale, e ogni scala è un dato reale.'), c: '1 / 7' }],
+        [{ text: T('A personal research project, ongoing since 2026. Ginkgo is a lineage of plants about 290 million years old, almost extinct in the wild and saved by people. In every cell of its leaves live the chloroplasts: once free bacteria, now “citizens” of the cell, with a DNA of their own made of 156,988 letters, the plastome. The video moves across scales, and every scale is real data.',
+                 'Una ricerca personale, in corso dal 2026. Il Ginkgo è una linea di piante vecchia circa 290 milioni di anni, quasi estinta in natura e salvata dall’uomo. In ogni cellula delle sue foglie vivono i cloroplasti: in origine batteri liberi, oggi “cittadini” della cellula, con un loro DNA di 156.988 lettere, il plastoma. Il video attraversa le scale, e ogni scala è un dato reale.'), c: '1 / 7' }],
         [{ spec: [
           [T('Letter', 'Lettera'), T('The plastome, the 156,988 bases of the chloroplast genome (NC_016986.1), one point per base.', 'Il plastoma, le 156.988 basi del genoma del cloroplasto (NC_016986.1), un punto per base.')],
           [T('Cell', 'Cellula'), T('Micrographs of chloroplasts.', 'Micrografie di cloroplasti.')],
@@ -573,7 +573,7 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
         { sec: [[{ note: T('Printed', 'Stampato'), c: '1 / 13' }],
         { cols: '0.5622fr 0.5639fr', items: [{ img: 'os/os-wall.jpg' }, { video: 'os/os-stairs.mp4', ratio: '406 / 720' }] }] },
       ] },
-    { id: 'fuse', file: 'BRD_INSTALLATION', y: '2026', year: '2026', client: T('Research project, internship at fuse*', 'Progetto di ricerca, stage presso fuse*'), city: '',
+    { id: 'fuse', file: 'BRD_INSTALLATION', y: '2026', year: '2026', client: T('R&D project, fuse*', 'Progetto R&D, fuse*'), city: '',
       role: 'Creative Technologist', title: T('Biologia Surreale del Danno, installation', 'Biologia Surreale del Danno, installazione'),
       text: T('The physical version of Biologia Surreale del Danno, shown at fuse* Open Studio 2026. The same research and the same images become an installation in the room, driven by the background radiation counted by two Geiger tubes.',
                  'La versione fisica di Biologia Surreale del Danno, presentata al fuse* Open Studio 2026. La stessa ricerca e le stesse immagini diventano un’installazione nello spazio, mossa dalla radiazione di fondo contata da due tubi Geiger.'),
@@ -621,7 +621,7 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
         [T('Team and contributions', 'Team e contributi'), T('Angela Deda, concept, research, visual system, real-time development and all the code of the project. Riccardo Bazzoni, sound design. Gabriele Ginnaneschi and Matteo Amerena, hardware development support.', 'Angela Deda, concept, ricerca, sistema visivo, sviluppo real-time e tutto il codice del progetto. Riccardo Bazzoni, sound design. Gabriele Ginnaneschi e Matteo Amerena, supporto allo sviluppo hardware.')],
         [T('Supervision / Mentoring', 'Supervisione / Mentoring'), 'Matteo Salsi, Mattia Carretti'],
       ], c: '1 / 13' }],
-      [{ note: T('fuse* Open Studio, 2026. R&D research project, internship at fuse*', 'fuse* Open Studio, 2026. Progetto di ricerca R&D, stage presso fuse*'), c: '1 / 13' }],
+      [{ note: T('fuse* Open Studio, 2026. R&D project, fuse*', 'fuse* Open Studio, 2026. Progetto R&D, fuse*'), c: '1 / 13' }],
       ],
       flow: { en: '<div class="flow"><div class="fl-r"><span class="m">Background radiation in the room, counted as pulses</span></div><div class="fl-a">↓</div><div class="fl-r fl-2"><span>Geiger 1</span><span>Geiger 2</span></div><div class="fl-a">↓</div><div class="fl-r"><span>System, software written for the work</span><span class="m">Both tubes almost together: coincidence</span></div><div class="fl-a">↓</div><div class="fl-r fl-4"><span>Screen<br><span class="m">live data</span></span><span>Sound<br><span class="m">drone, clicks</span></span><span>Print<br><span class="m">thermal paper</span></span><span>Video<br><span class="m">at each coincidence</span></span></div><div class="fl-r fl-2 fl-n"><span class="m">Every pulse</span><span>panel, sound, a printed entry</span><span class="m">Coincidence</span><span>video, burst of clicks, full sheet</span></div></div>', it: '<div class="flow"><div class="fl-r"><span class="m">Radiazione di fondo nella stanza, contata come impulsi</span></div><div class="fl-a">↓</div><div class="fl-r fl-2"><span>Geiger 1</span><span>Geiger 2</span></div><div class="fl-a">↓</div><div class="fl-r"><span>Sistema, software scritto per l’opera</span><span class="m">I due tubi quasi insieme: coincidenza</span></div><div class="fl-a">↓</div><div class="fl-r fl-4"><span>Schermo<br><span class="m">dati animati</span></span><span>Suono<br><span class="m">drone, click</span></span><span>Stampa<br><span class="m">carta termica</span></span><span>Video<br><span class="m">a ogni coincidenza</span></span></div><div class="fl-r fl-2 fl-n"><span class="m">Ogni impulso</span><span>pannello, suono, una voce stampata</span><span class="m">Coincidenza</span><span>video, raffica di click, foglio completo</span></div></div>' },
       wipLabel: T('First version, TouchDesigner', 'Prima versione, TouchDesigner'),
@@ -654,8 +654,8 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
       order: ['editorial'],
       // editorial layout following the Readymag page; videos are the Readymag HLS clips
       editorial: [
-        [{ text: T('Branding and sound experiments around the mistakes of music: dissonances, slips, details nobody notices. Sound objects, installations and visuals that treat each error as something worth listening to.',
-                 'Branding e sperimentazioni sonore intorno agli errori della musica: dissonanze, sbavature, dettagli che nessuno nota. Oggetti sonori, installazioni e visual che trattano ogni errore come qualcosa da ascoltare.'), c: '1 / 6' },
+        [{ text: T('An independent project from 2024: branding and sound experiments around the mistakes of music: dissonances, slips, details nobody notices. Sound objects, installations and visuals that treat each error as something worth listening to.',
+                 'Un progetto indipendente del 2024: branding e sperimentazioni sonore intorno agli errori della musica: dissonanze, sbavature, dettagli che nessuno nota. Oggetti sonori, installazioni e visual che trattano ogni errore come qualcosa da ascoltare.'), c: '1 / 6' },
          { hls: 'no/v1/playlist.txt', poster: 'no/v1/poster.jpg', ratio: '536 / 488', c: '7 / 13' }],
         // widths proportional to each image's ratio, so both share the same height
         { cols: '0.714fr 1fr', items: [{ img: 'no/img-2.jpg' }, { img: 'no/img-1.jpg' }] },
@@ -672,8 +672,8 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
       tags: ['Editorial project', 'Zine', 'Data visualisation', 'Colour'],
       order: ['editorial'],
       editorial: [
-        [{ text: T('A fanzine that maps Milan through colour. Each spread samples a point of the city and turns its fine particulate, PM2.5, into a field of colour: the more polluted the air, the denser and hotter the colour. Pollution, which cannot be seen, becomes something to look at.',
-                 'Una fanzine che mappa Milano attraverso il colore. Ogni pagina campiona un punto della città e trasforma il suo particolato fine, il PM2.5, in un campo di colore: più l’aria è inquinata, più il colore è denso e caldo. L’inquinamento, che non si vede, diventa qualcosa da guardare.'), c: '1 / 6' },
+        [{ text: T('An independent project from 2024: a fanzine that maps Milan through colour. Each spread samples a point of the city and turns its fine particulate, PM2.5, into a field of colour: the more polluted the air, the denser and hotter the colour. Pollution, which cannot be seen, becomes something to look at.',
+                 'Un progetto indipendente del 2024: una fanzine che mappa Milano attraverso il colore. Ogni pagina campiona un punto della città e trasforma il suo particolato fine, il PM2.5, in un campo di colore: più l’aria è inquinata, più il colore è denso e caldo. L’inquinamento, che non si vede, diventa qualcosa da guardare.'), c: '1 / 6' },
          { video: 'pm/pm-video.mp4', ratio: '1280 / 720', c: '7 / 13' }],
       ] },
     { id: 'voilap', file: 'VOILAP', y: '2024', year: '2024', client: T('VGN Studio for Voilap, Brera Design District', 'VGN Studio per Voilap, Brera Design District'), city: 'Milano',
@@ -719,8 +719,8 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
       order: ['editorial'],
       // the spreads follow the walk through the house: from the facade and the garden inside, to the shelves, the canvases and the work table
       editorial: [
-        [{ text: T('A book about the house of the artist Nivaldo Silva Brandão, which is also his workshop. It walks through it like a path: the facade under creepers, the garden, the shelves, the canvases, the work table. Black and white photographs, short captions in Portuguese.',
-                 'Un libro sulla casa dell’artista Nivaldo Silva Brandão, che è anche il suo laboratorio. La attraversa come un percorso: la facciata coperta di rampicanti, il giardino, gli scaffali, le tele, il tavolo di lavoro. Fotografie in bianco e nero, brevi didascalie in portoghese.'), c: '1 / 6' },
+        [{ text: T('An independent project from 2023: a book about the house of the artist Nivaldo Silva Brandão, which is also his workshop. It walks through it like a path: the facade under creepers, the garden, the shelves, the canvases, the work table. Black and white photographs, short captions in Portuguese.',
+                 'Un progetto indipendente del 2023: un libro sulla casa dell’artista Nivaldo Silva Brandão, che è anche il suo laboratorio. La attraversa come un percorso: la facciata coperta di rampicanti, il giardino, gli scaffali, le tele, il tavolo di lavoro. Fotografie in bianco e nero, brevi didascalie in portoghese.'), c: '1 / 6' },
          { img: 'oref/oref-01.jpg', c: '7 / 13' }],
         [{ img: 'oref/oref-02.jpg', c: '1 / 13' }],
         [{ img: 'oref/oref-03.jpg', c: '1 / 13' }],
@@ -736,8 +736,8 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
       tags: ['Editorial project', 'Book', 'Photography', 'Geometry'],
       order: ['editorial'],
       editorial: [
-        [{ text: T('A book about structure. Prisms treated as a body, their edges read as bones. Photographs of the models, calculations by hand and definitions of plane geometry.',
-                 'Un libro sulla struttura. Prismi trattati come un corpo, gli spigoli letti come ossa. Fotografie dei modelli, calcoli a mano e definizioni di geometria piana.'), c: '1 / 6' },
+        [{ text: T('An independent project from 2023: a book about structure. Prisms treated as a body, their edges read as bones. Photographs of the models, calculations by hand and definitions of plane geometry.',
+                 'Un progetto indipendente del 2023: un libro sulla struttura. Prismi trattati come un corpo, gli spigoli letti come ossa. Fotografie dei modelli, calcoli a mano e definizioni di geometria piana.'), c: '1 / 6' },
          { video: 'ort/ort-video.mp4', c: '7 / 13' }],
       ] },
     { id: 'moa', file: 'MOA', y: '2022', year: '2022', client: T('Personal project', 'Progetto personale'), city: '', role: T('AI, photography', 'AI, fotografia'),
@@ -748,8 +748,8 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
       order: ['editorial'],
       // every image shares the same 4:3 frame, so equal columns give equal heights; colour and black and white versions sit side by side
       editorial: [
-        [{ text: T('Synthetic photographs of memories that never happened. I trained a model on my own photo archive, its framing, light and film colour, then generated with Fooocus (Stable Diffusion XL). Every image was chosen by hand.',
-                 'Fotografie sintetiche di ricordi mai accaduti. Ho addestrato un modello sul mio archivio fotografico, sulle inquadrature, la luce e il colore della pellicola, poi ho generato con Fooocus (Stable Diffusion XL). Ogni immagine è scelta a mano.'), c: '1 / 6' },
+        [{ text: T('A personal project from 2022. Synthetic photographs of memories that never happened. I trained a model on my own photo archive, its framing, light and film colour, then generated with Fooocus (Stable Diffusion XL). Every image was chosen by hand.',
+                 'Un progetto personale del 2022. Fotografie sintetiche di ricordi mai accaduti. Ho addestrato un modello sul mio archivio fotografico, sulle inquadrature, la luce e il colore della pellicola, poi ho generato con Fooocus (Stable Diffusion XL). Ogni immagine è scelta a mano.'), c: '1 / 6' },
          { img: 'moa/a-1.jpg', c: '7 / 13' }],
         { sec: [
           [{ head: ['01.', T('Land', 'Terra'), T('Before', 'Prima')], c: '1 / 7' }],
@@ -827,7 +827,7 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
 
   /* ---------- tables ---------- */
   document.getElementById('list-body').innerHTML = P.map(p =>
-    `<tr class="link" data-go="${p.id}"><td><a href="#${p.id}">${p.title}</a></td><td class="hide-s">${p.role}</td><td class="hide-s">${p.client}</td><td>${p.year}</td></tr>`).join('');
+    `<tr class="link" data-go="${p.id}"><td><a href="#${p.id}">${p.title}</a></td><td class="hide-s">${p.role}</td><td>${p.year}</td></tr>`).join('');
   // Experience list: every row opens a bottom sheet with the details (from the CV)
   const P2 = (en, it) => en.map((x, k) => `<p>${T(x, it[k])}</p>`).join('');
   const EXP = [
@@ -956,7 +956,7 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
     document.getElementById('project-body').innerHTML = `
       <header class="phd">
         <h1 class="ph-t">${p.title}</h1>
-        <p class="ph-s">${[p.client, p.city, p.year].filter(Boolean).join(', ')}${p.role ? `<br><span class="m">${p.role}</span>` : ''}</p>
+        <p class="ph-s">${[p.city, p.year].filter(Boolean).join(', ')}${p.role ? `<br><span class="m">${p.role}</span>` : ''}</p>
       </header>
       ${p.text ? `<p class="ph-l">${p.text}</p>` : ''}
       ${p.deck || p.setup || p.parent ? `<div class="p-links">${p.parent ? `<a class="sw s back" href="#${p.parent}" style="color: var(--fg)">← ${T('Back to project', 'Torna al progetto')}</a>` : ''}${p.setup ? `<a class="sw s" href="#${p.id}-setup" style="color: var(--fg)">Set up →</a>` : ''}${p.deck ? `<a class="sw s epk" href="#${p.id}-deck" style="color: var(--fg)">EPK →</a>` : ''}</div>` : ''}
