@@ -1479,7 +1479,7 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
     // caption under the closed cube
     if (e < 0.15) {
       ctx.textAlign = 'center'; ctx.font = F('italic 400', 12); ctx.fillStyle = g(0, 1 - e / 0.15);
-      ctx.fillText(isIt ? 'Clicca il cubo per aprire l’archivio' : 'Click the cube to open the archive', W / 2, Math.min(H - b0 - 16, Math.max(...ys) + 34));
+      ctx.fillText(isIt ? 'Clicca il cubo' : 'Click the cube', W / 2, Math.min(H - b0 - 16, Math.max(...ys) + 34));
     }
     // live readout of the camera, like a modelling viewport
     const deg = r => Math.round(r * 180 / Math.PI);
