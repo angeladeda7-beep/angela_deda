@@ -1010,6 +1010,9 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
   /* ---------- archive ---------- */
   // visual archive: a dense 3D corridor of every work; scrolling flies through it and, at the end, it starts again
   const nums = n => Array.from({ length: n }, (_, k) => k + 1);
+  // light copies for the archive and the cube (th/ mirrors the site); if one is missing the original loads instead
+  const TH = s => 'th/' + (/\.mp4$/i.test(s) ? s : s.replace(/\.(png|webp|jpeg)$/i, '.jpg'));
+  const thFallback = (el, full) => { el.addEventListener('error', () => { if (el.dataset.full !== '1') { el.dataset.full = '1'; el.src = full; } }); };
   const p2 = k => String(k).padStart(2, '0');
   const GROUPS = [
     [...nums(20).map(k => ({ i: `brd/brd-${p2(k)}.webp` })), ...['brd/brd-video.mp4', 'brd/brd-wip-1.mp4', 'brd/brd-wip-2.mp4', 'brd/wip-insetti-37b.mp4', 'brd/wip-insetti-43b.mp4', 'brd/wip-td-0.mp4', 'brd/wip-td-3.mp4',
@@ -1041,9 +1044,9 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
       let seed = 11; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
       // media get their source only when they come close, so the page stays light
       world.innerHTML = VIS.map(it => {
-        const media = it.m ? `<video class="lz" data-src="${it.m}" muted loop playsinline preload="none"></video>`
+        const media = it.m ? `<video class="lz" data-src="${TH(it.m)}" data-orig="${it.m}" muted loop playsinline preload="none"></video>`
                     : it.v ? `<video class="lz" data-hls="${it.v}/playlist.txt" data-poster="${it.v}/poster.jpg" muted loop playsinline preload="none" style="aspect-ratio: ${it.r}"></video>`
-                    : `<img class="lz" data-src="${it.i}" alt="">`;
+                    : `<img class="lz" data-src="${TH(it.i)}" data-orig="${it.i}" alt="" decoding="async">`;
         const tag = it.p ? `a href="#${it.p}"` : 'span';
         return `<${tag} class="tun-it">${media}</${it.p ? 'a' : 'span'}>`;
       }).join('');
@@ -1056,9 +1059,9 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
       wrap.style.height = `calc(${Math.round(items.length * 7)}vh + 100svh)`;
       const wake = it => { const m = it.media;
         if (!it.on) { it.on = true;
-          if (m.tagName === 'IMG') m.src = m.dataset.src;
+          if (m.tagName === 'IMG') { thFallback(m, m.dataset.orig); m.src = m.dataset.src; }
           else if (m.dataset.hls) { m.poster = m.dataset.poster; playHls(it.el); }
-          else { m.src = m.dataset.src; } }
+          else { thFallback(m, m.dataset.orig); m.src = m.dataset.src; } }
         if (m.tagName === 'VIDEO' && m.paused) { m.muted = true; m.play().catch(() => {}); } };
       const sleep = it => { const m = it.media; if (it.on && m.tagName === 'VIDEO' && !m.paused) m.pause(); };
       const frame = () => {
@@ -1215,7 +1218,9 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
       const sw = Math.min(img.width, ih / 0.75), sh = sw * 0.75; // cover-crop to 4:3 (one cell of a sprite strip when cov.sp)
       c.getContext('2d').drawImage(img, (img.width - sw) / 2, oy + (ih - sh) / 2, sw, sh, 0, 0, 320, 240);
     };
-    const cv0 = p.covers[k % p.covers.length]; img.src = cv0.sp ? cv0.sp[0] : cv0;
+    const cv0 = p.covers[k % p.covers.length], full = cv0.sp ? cv0.sp[0] : cv0;
+    img.onerror = () => { if (img.src.indexOf('/th/') > -1 || img.src.startsWith('th/')) { img.onerror = null; img.src = full; } };
+    img.src = cv0.sp ? full : TH(full);
   }));
 
   let W = 0, H = 0, dpr = 1, yaw = 0.5, pitch = 0.45, zoom = 1, zoomT = 1, openV = 0, openT = 0, t = 0, hover = null, hoverNode = null, pinNode = null, drag = null, hits = [], camT = null, PK = 0;
