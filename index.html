@@ -139,12 +139,22 @@ h1, h2 { margin: 0; font-size: 13px; font-family: var(--sans-m); font-weight: 50
 .lede { margin: 0; font-size: 13px; line-height: 1.35; max-width: 60ch; text-align: justify; text-align-last: left; hyphens: auto; -webkit-hyphens: auto; }
 p { margin: 0; max-width: 60ch; }
 .kv { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; }
-.tun { position: relative; margin-top: -24px; }
-.tun-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; perspective: 900px; perspective-origin: 50% 45%; margin-inline: -16px; }
-.tun-world { position: absolute; inset: 0; transform-style: preserve-3d; }
-.tun-it { position: absolute; left: 50%; top: 45%; width: clamp(120px, 15vw, 240px); display: block; transform-style: preserve-3d; will-change: transform, opacity; }
-.tun-it img, .tun-it video { display: block; width: auto; max-width: 100%; height: auto; max-height: clamp(130px, 16vw, 230px); margin-inline: auto; background: var(--surface); }
-@media (max-width: 760px) { .tun-it { width: 34vw; } }
+/* partycles: a full-screen particle field, every key a different system */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#tx-cv { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 1; cursor: pointer; background: #000; touch-action: manipulation; }
+/* the caption speaks like a tracking screen: small monospaced readouts over the field */
+html.neg { --bg: #000000; --fg: #ffffff; --muted: #6e6e6e; --surface: #111111; color-scheme: dark; }
+#tx-hud { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 2; pointer-events: none; }
+.hud { position: fixed; inset: 0; z-index: 3; pointer-events: none; color: rgba(255, 255, 255, 0.88); font: 400 10px/1.45 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+.hud .hm { color: rgba(255, 255, 255, 0.45); }
+.hud-top { position: absolute; left: 16px; top: 54px; display: grid; }
+.hud-tc { position: absolute; right: 16px; top: 54px; display: grid; justify-items: end; }
+.hud-cap { position: absolute; left: 16px; bottom: 82px; width: 260px; display: grid; gap: 10px; }
+.hud-cap p { margin: 0; text-wrap: pretty; }
+.hud-cap .hud-t { color: #fff; }
+#hud-data { margin: 0; display: grid; grid-template-columns: 56px 1fr; gap: 0 10px; }
+#hud-data dt { color: rgba(255, 255, 255, 0.45); } #hud-data dd { margin: 0; }
+@media (max-width: 560px) { .hud-top, .hud-tc { top: 78px; } .hud-cap { width: auto; right: 16px; bottom: 78px; } .hud-cap p[lang] { display: none; } html.lang-it .hud-cap p[lang="it"], html:not(.lang-it) .hud-cap p[lang="en"] { display: block; } } 
 .contact-links { font-size: 17px; line-height: 1.3; gap: 6px; }
 .contact-links a:hover { color: var(--muted); }
 .copy { color: var(--muted); } .copy:hover { color: var(--fg); }
@@ -242,7 +252,7 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
   <a class="name" href="#index">Angela Deda</a>
   <nav aria-label="Pages">
     <a class="sw" href="#index" data-nav="index">Index</a>
-    <a class="sw" href="#archive" data-nav="archive"><span lang="en">Archive</span><span lang="it">Archivio</span></a>
+    <a class="sw" href="#partycles" data-nav="partycles">Partycles</a>
     <a class="sw" href="#experience" data-nav="experience"><span lang="en">Experience</span><span lang="it">Esperienze</span></a>
     <a class="sw" href="#info" data-nav="info">Info</a>
     <a class="sw" href="#contact" data-nav="contact"><span lang="en">Contact</span><span lang="it">Contatti</span></a>
@@ -361,11 +371,20 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
     </div>
   </section>
 
-  <!-- ARCHIVE -->
-  <section id="archive" hidden>
-    <div class="page">
-      <div class="grid"><h1 class="c-12"><span lang="en">Archive</span><span lang="it">Archivio</span></h1></div>
-      <div class="tun" id="tun"><div class="tun-stage"><div class="tun-world" id="tun-world"></div></div></div>
+  <!-- PARTYCLES -->
+  <section id="partycles" class="neg" hidden>
+    <h1 class="vh">Partycles</h1>
+    <canvas id="tx-cv" aria-label="Partycles: a particle system driven by real radiation readings. Click for the next reading."></canvas>
+    <canvas id="tx-hud" aria-hidden="true"></canvas>
+    <div id="tx-info" class="hud">
+      <div class="hud-top"><span id="hud-head">SAFECAST&nbsp;&nbsp;1092&nbsp;&nbsp;CPM&nbsp;&nbsp;CC0</span><span id="hud-bin" class="hm"></span></div>
+      <div class="hud-tc"><span id="hud-tc">00:00.000&nbsp;&nbsp;000000</span><span id="hud-n" class="hm"></span></div>
+      <div class="hud-cap">
+        <p class="hud-t">PARTYCLES</p>
+        <p lang="en">Every Geiger reading from the Safecast archive becomes a shape. The higher the count, the stronger the noise.</p>
+        <p lang="it">Ogni rilevazione Geiger dell’archivio Safecast diventa una forma. Più alto il conteggio, più forte il rumore.</p>
+        <dl id="hud-data"></dl>
+      </div>
     </div>
   </section>
 
@@ -1005,89 +1024,178 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
     v.muted = true; v.play().catch(() => {});
   });
 
-  /* ---------- archive ---------- */
-  // visual archive: a dense 3D corridor of every work; scrolling flies through it and, at the end, it starts again
+  /* ---------- media helpers ---------- */
   const nums = n => Array.from({ length: n }, (_, k) => k + 1);
   // light copies for the archive and the cube (th/ mirrors the site); if one is missing the original loads instead
   const TH = s => 'th/' + (/\.mp4$/i.test(s) ? s : s.replace(/\.(png|webp|jpeg)$/i, '.jpg'));
   const thFallback = (el, full) => { el.addEventListener('error', () => { if (el.dataset.full !== '1') { el.dataset.full = '1'; el.src = full; } }); };
   const p2 = k => String(k).padStart(2, '0');
-  const GROUPS = [
-    [...nums(20).map(k => ({ i: `brd/brd-${p2(k)}.webp` })), ...['brd/brd-video.mp4', 'brd/brd-wip-1.mp4', 'brd/brd-wip-2.mp4', 'brd/wip-insetti-37b.mp4', 'brd/wip-insetti-43b.mp4', 'brd/wip-td-0.mp4', 'brd/wip-td-3.mp4',
-      'pres/video/insetti_09.mp4', 'pres/video/insetti_37.mp4', 'pres/video/insetti_43.mp4', 'pres/video/pj_testwan.mp4', 'pres/video/tdmovie_6.mp4'].map(m => ({ m })), { i: 'brd/brd-td-1.jpg' }, { i: 'brd/brd-td-2.jpg' }].map(x => ({ ...x, p: 'brd' })),
-    [{ i: 'brd/setup/os-corner.jpg' }, { i: 'brd/setup/os-roll.jpg' }, { i: 'brd/setup/os-wall.jpg' }, { i: 'brd/setup/os-geiger-board.jpg' }, { i: 'brd/setup/os-screen.jpg' }, { i: 'brd/setup/os-wall-coincidence.jpg' }, { i: 'brd/setup/ticket_bitmap.png' }, { i: 'brd/setup/fuse-cover.jpg' }].map(x => ({ ...x, p: 'fuse' })),
-    [{ i: 'os/os-front-black.jpg' }, { i: 'os/os-front-white.jpg' }, { i: 'os/os-back.jpg' }, { i: 'os/os-wall.jpg' }, { m: 'os/os-stairs.mp4' }].map(x => ({ ...x, p: 'os' })),
-    [...nums(15).map(k => ({ i: `cs/ed/cs-${p2(k)}.jpg` })), { i: 'cs/cover.jpg' }, { m: 'cs/cs-flip-1.mp4' }].map(x => ({ ...x, p: 'cs' })),
-    ['010', '042', '074', '090', '138', '146', '154', '170', '226', '258', '274', '298'].map(n => ({ i: `cs/still-${n}.jpg`, p: 'film' })),
-    [{ i: 'ldf/ldf-cover.jpg', p: 'ldf' }, { i: 'ldf/ldf-poster.jpg', p: 'ldf' }, { i: 'sz/9010-cover.jpg', p: 'novantadieci' }, { m: 'sz/9010-catalogo.mp4', p: 'novantadieci' }, { i: 'ort/ort-1.jpg', p: 'ort' }, { m: 'ort/ort-video.mp4', p: 'ort' }],
-    [...nums(4).map(k => ({ i: `no/img-${k}.jpg` })), { v: 'no/v1', r: 536 / 488 }, { v: 'no/v2', r: 1 }, { v: 'no/v3', r: 916 / 1280 }, { v: 'hv/h1', r: 1 }, { v: 'hv/h2', r: 1 }, { v: 'hv/h3', r: 16 / 9 }, { v: 'hv/h4', r: 1 }, { v: 'hv/h5', r: 1 }, { v: 'hv/h6', r: 716 / 1280 }, { v: 'hv/h7', r: 16 / 9 }].map(x => ({ ...x, p: 'noisy' })),
-    [...['04', '06', '08', '09', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27'].map(n => ({ i: `vv/img-${n}.jpg` })), { v: 'hv/h8', r: 16 / 9 }, { v: 'vv/v01', r: 16 / 9 }, { v: 'vv/v03', r: 1024 / 1280 }, { v: 'vv/v05', r: 1 }, { v: 'vv/v07', r: 900 / 1280 },
-      { v: 'vv/v10', r: 16 / 9 }, { v: 'vv/v12', r: 448 / 640 }, { v: 'vv/v14', r: 716 / 1280 }, { v: 'vv/v16', r: 360 / 640 }, { v: 'vv/v28', r: 480 / 848 }, { v: 'vv/v30', r: 720 / 1280 }].map(x => ({ ...x, p: 'voilap' })),
-    [{ m: 'va/va-m2.mp4' }, { m: 'va/va-m3.mp4' }, { m: 'va/va-reel.mp4' }].map(x => ({ ...x, p: 'va' })),
-    [{ m: 'gk/gk-plastoma.mp4' }, ...['04', '01', '02', '03'].map(n => ({ i: `gk/gk-setup-${n}.jpg` })), { m: 'gk/gk-storie.mp4' }, { m: 'gk/gk-wip-01.mp4' }, { i: 'gk/gk-post-01.jpg' }, { i: 'gk/gk-post-15.jpg' }, { i: 'gk/gk-grid.jpg' }, { i: 'gk/gk-cover.jpg' }, { i: 'gk/gk-cloud.jpg' }, { i: 'gk/gk-sphere.jpg' }, { m: 'gk/gk-reel.mp4' }].map(x => ({ ...x, p: 'gk' })),
-    [{ m: 'pm/pm-video.mp4', p: 'pm' }],
-    [...nums(9).map(k => ({ i: `oref/oref-${p2(k)}.jpg` })), ...nums(4).map(k => ({ i: `arc/ref-${k}.jpg` }))].map(x => ({ ...x, p: 'refugio' })),
-    [...nums(20).map(k => ({ i: `moa/moa-${54 + k}.jpg` })), ...[1, 3, 5, 8, 10, 12, 14, 15, 17, 20, 21, 22].map(k => ({ i: `moa/a-${k}.jpg` })), ...[2, 4, 7, 9, 11, 16, 18, 20, 21, 24, 27, 28].map(k => ({ i: `moa/b-${k}.jpg` }))].map(x => ({ ...x, p: 'moa' })),
-    // prints series
-    [...nums(51).filter(k => k !== 46).map(k => ({ i: `arc/st/st-${p2(k)}.jpg` }))],
-  ];
-  // mix: every work gets a random slot, so projects are scattered evenly through the corridor
-  const VIS = (() => { let seed = 7; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    return GROUPS.map(g => g.filter(x => !HIDE.includes(x.p))).flatMap(g => g.map((it, k) => ({ it, key: (k + R()) / g.length }))).sort((a, b) => a.key - b.key).map(o => o.it); })();
-  // 3D tunnel: images sit at increasing depth along a corridor; scrolling moves the camera through them
-  let tun = null;
-  const renderArchive = () => {
-    const world = document.getElementById('tun-world'), wrap = document.getElementById('tun');
-    if (!tun) {
-      let seed = 11; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-      // media get their source only when they come close, so the page stays light
-      world.innerHTML = VIS.map(it => {
-        const media = it.m ? `<video class="lz" data-src="${TH(it.m)}" data-orig="${it.m}" muted loop playsinline preload="none"></video>`
-                    : it.v ? `<video class="lz" data-hls="${it.v}/playlist.txt" data-poster="${it.v}/poster.jpg" muted loop playsinline preload="none" style="aspect-ratio: ${it.r}"></video>`
-                    : `<img class="lz" data-src="${TH(it.i)}" data-orig="${it.i}" alt="" decoding="async">`;
-        const tag = it.p ? `a href="#${it.p}"` : 'span';
-        return `<${tag} class="tun-it">${media}</${it.p ? 'a' : 'span'}>`;
-      }).join('');
-      const items = [...world.children].map((el, i) => {
-        // a ring around the centre: each work turns by the golden angle from the one before, so neighbours never sit on top of each other
-        const a = i * 2.39996 + R() * 0.25, rr = 0.82 + R() * 0.3;
-        return { el, media: el.firstElementChild, on: false, x: Math.cos(a) * 0.3 * rr, y: Math.sin(a) * 0.26 * rr, s: 0.72 + R() * 0.3, tilt: (R() - 0.5) * 8 };
-      });
-      const GAP = 150, L = items.length * GAP, FAR = 2600;
-      wrap.style.height = `calc(${Math.round(items.length * 7)}vh + 100svh)`;
-      const wake = it => { const m = it.media;
-        if (!it.on) { it.on = true;
-          if (m.tagName === 'IMG') { thFallback(m, m.dataset.orig); m.src = m.dataset.src; }
-          else if (m.dataset.hls) { m.poster = m.dataset.poster; playHls(it.el); }
-          else { thFallback(m, m.dataset.orig); m.src = m.dataset.src; } }
-        if (m.tagName === 'VIDEO' && m.paused) { m.muted = true; m.play().catch(() => {}); } };
-      const sleep = it => { const m = it.media; if (it.on && m.tagName === 'VIDEO' && !m.paused) m.pause(); };
-      const frame = () => {
-        tun.raf = 0;
-        if (document.getElementById('archive').hidden) return;
-        const top = wrap.offsetTop - 72, span = wrap.offsetHeight - innerHeight;
-        // endless: past the end, jump back by one full loop; the corridor repeats, so nothing visibly moves
-        if (scrollY - top >= span - 1) { scrollTo(0, scrollY - span + 2); return; }
-        const cam = clamp((scrollY - top) / Math.max(1, span)) * L, W = innerWidth, H = innerHeight;
-        items.forEach((it, i) => {
-          let d = (i * GAP - cam) % L; if (d < 0) d += L;      // distance ahead of the camera, wrapping round
-          const z = 300 - d;
-          const fade = clamp((z + FAR) / 700) * clamp((560 - z) / 180);
-          it.el.style.opacity = fade.toFixed(3);
-          if (fade < 0.01) { it.el.style.visibility = 'hidden'; sleep(it); return; }
-          it.el.style.visibility = 'visible'; wake(it);
-          it.el.style.transform = `translate(-50%, -50%) translate3d(${(it.x * W).toFixed(1)}px, ${(it.y * H).toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${(-Math.sign(it.x) * it.tilt).toFixed(2)}deg) scale(${it.s.toFixed(3)})`;
-        });
-      };
-      tun = { raf: 0, frame };
-      addEventListener('scroll', () => { if (!tun.raf) tun.raf = requestAnimationFrame(frame); }, { passive: true });
-      addEventListener('resize', () => { if (!tun.raf) tun.raf = requestAnimationFrame(frame); });
-    }
-    requestAnimationFrame(tun.frame);
+  /* ---------- partycles ---------- */
+  // a particle system driven by radiation: every reading from the Safecast archive (counts per minute, place, date) becomes a shape.
+  // the stronger the reading, the more turbulent the noise and the sooner the next one arrives
+  const RAD = 'partycles/radiation.json';
+  const ruleOf = m => {
+    const c = Math.min(1, Math.log10(m.v + 1) / Math.log10(3500));                 // 0 quiet, 1 the hottest spots
+    let a = Math.round((m.lat * 1000 + m.lon * 7919 + m.v * 31) * 1000) >>> 0;     // the reading itself seeds the shape
+    const R = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    return { shape: Math.floor(R() * 6), ns: 0.7 + 2.8 * c + R() * 0.6, amp: 0.04 + 0.6 * Math.pow(c, 1.4), life: 3.2 - 2.2 * c + R() * 0.6, flow: 0.05 + 0.45 * c,
+      size: 0.9 + R() * 0.6, rot: (0.02 + 0.06 * R()) * (R() < 0.5 ? -1 : 1), tilt: 0.15 + 0.45 * R(), alpha: 0.22 + 0.1 * R(),
+      wait: Math.max(1.2, 4.6 - 1.1 * Math.log10(m.v + 1)) };                       // seconds until the next reading
   };
+  let tx = null;
+  const makeTx = () => {
+    const cv = document.getElementById('tx-cv'), hud = document.getElementById('tx-hud'), hx = hud.getContext('2d');
+    const $ = id => document.getElementById(id);
+    let marks = [];
+    const gl = cv.getContext('webgl2', { antialias: false, alpha: false, depth: false });
+    if (!gl || !gl.getExtension('EXT_color_buffer_float')) { document.getElementById('tx-info').insertAdjacentHTML('beforeend', `<span class="hud-top" style="top:120px">${T('This browser cannot draw the particles.', 'Questo browser non riesce a disegnare le particelle.')}</span>`); return null; }
+    const AS = innerWidth < 760 ? 384 : 768;   // particles per side
+    let boost = 1, k = -1, raf = 0, running = false, frameN = 0, time = 0, yaw = 0, last = 0, neg = true, DATA = [], timer = 0;
+    let R = ruleOf({ v: 30, lat: 45.46, lon: 9.19 });
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+    const prog = (vs, fs) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+      const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name] = gl.getUniformLocation(p, a.name); } return { p, u }; };
+    const V = '#version 300 es\nvoid main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }';
+    const H = '#version 300 es\nprecision highp float;\nprecision highp sampler2D;\nout vec4 o;\n';
+    const upd = prog(V, H + `uniform sampler2D uState; uniform float uT, uDt, uNs, uAmp, uLife, uFlow, uSeed, uBoost; uniform int uShape;
+      float h3(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+      float vn(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(mix(h3(i), h3(i + vec3(1, 0, 0)), f.x), mix(h3(i + vec3(0, 1, 0)), h3(i + vec3(1, 1, 0)), f.x), f.y),
+                   mix(mix(h3(i + vec3(0, 0, 1)), h3(i + vec3(1, 0, 1)), f.x), mix(h3(i + vec3(0, 1, 1)), h3(i + vec3(1, 1, 1)), f.x), f.y), f.z); }
+      float fb(vec3 p){ return vn(p) + 0.5 * vn(p * 2.03 + 7.1); }
+      vec3 hash3(vec2 p){ vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973)); q += dot(q, q.yzx + 33.33); return fract((q.xxy + q.yzz) * q.zyx); }
+      // curl of three noise potentials: a flow without sinks, the classic particle look
+      vec3 curl(vec3 p){ float e = 0.05; vec3 dx = vec3(e, 0, 0), dy = vec3(0, e, 0), dz = vec3(0, 0, e);
+        vec3 a = vec3(0.0), b = vec3(31.4, 17.7, 5.3), c = vec3(-9.1, 44.2, 23.9);
+        float y1 = fb(p + c + dy) - fb(p + c - dy), z1 = fb(p + b + dz) - fb(p + b - dz);
+        float z2 = fb(p + a + dz) - fb(p + a - dz), x2 = fb(p + c + dx) - fb(p + c - dx);
+        float x3 = fb(p + b + dx) - fb(p + b - dx), y3 = fb(p + a + dy) - fb(p + a - dy);
+        return vec3(y1 - z1, z2 - x2, x3 - y3) / (2.0 * e); }
+      vec3 born(vec3 r){ float u = r.x, v = r.y, w = r.z, PI = 3.14159265;
+        if (uShape == 0) { float z = 2.0 * u - 1.0, a = 2.0 * PI * v, s = sqrt(1.0 - z * z); return 0.75 * vec3(s * cos(a), z, s * sin(a)); }
+        if (uShape == 1) { return (r * 2.0 - 1.0) * 0.6; }
+        if (uShape == 2) { return vec3((u * 2.0 - 1.0) * 1.3, (w - 0.5) * 0.02, (v * 2.0 - 1.0) * 1.3); }
+        if (uShape == 3) { float a = 2.0 * PI * u, b = 2.0 * PI * v; return vec3((0.7 + 0.14 * cos(b)) * cos(a), 0.14 * sin(b), (0.7 + 0.14 * cos(b)) * sin(a)); }
+        if (uShape == 4) { float t = u * 2.0 - 1.0, a = t * 14.0 + (v < 0.5 ? 0.0 : PI); return vec3(0.35 * cos(a), t * 0.95, 0.35 * sin(a)) + (r - 0.5) * 0.03; }
+        float rr = sqrt(u) * 1.0, a = 2.0 * PI * v; return vec3(rr * cos(a), (w - 0.5) * 0.04, rr * sin(a)); }
+      void main(){
+        vec4 s = texelFetch(uState, ivec2(gl_FragCoord.xy), 0); vec3 p = s.xyz; float life = s.w;
+        p += curl(p * uNs + vec3(0.0, 0.0, uT * uFlow)) * uAmp * uDt;
+        life -= uDt * uBoost / uLife;
+        if (!(life > 0.0) || !(dot(p, p) < 16.0)) { vec3 r = hash3(gl_FragCoord.xy * 1.37 + uSeed); p = born(r); life = 0.2 + 0.8 * hash3(gl_FragCoord.yx + uSeed * 1.7).x; }
+        o = vec4(p, life);
+      }`);
+    const pts = prog(`#version 300 es
+      precision highp float; precision highp sampler2D;
+      uniform sampler2D uState; uniform int uN; uniform float uYaw, uTilt, uAsp, uSize, uDpr, uAlpha; out float vA;
+      void main(){
+        vec4 s = texelFetch(uState, ivec2(gl_VertexID % uN, gl_VertexID / uN), 0); vec3 p = s.xyz;
+        float cy = cos(uYaw), sy = sin(uYaw), cx = cos(uTilt), sx = sin(uTilt);
+        p = vec3(cy * p.x + sy * p.z, p.y, -sy * p.x + cy * p.z);
+        p = vec3(p.x, cx * p.y - sx * p.z, sx * p.y + cx * p.z);
+        float z = p.z + 3.0, f = 2.6;
+        vec2 sc = uAsp >= 1.0 ? vec2(1.0 / uAsp, 1.0) : vec2(1.0, uAsp);   // the shape always fits the shorter side
+        gl_Position = vec4(p.x * f / z * sc.x, p.y * f / z * sc.y, 0.0, 1.0);
+        gl_PointSize = uSize * uDpr * 3.0 / z;
+        vA = uAlpha * smoothstep(0.0, 0.15, s.w) * smoothstep(5.0, 2.0, z);   // fade in at birth, and with depth
+      }`, `#version 300 es
+      precision highp float; in float vA; out vec4 o;
+      void main(){ vec2 c = gl_PointCoord - 0.5; float d = length(c); if (d > 0.5) discard; o = vec4(vec3(vA * smoothstep(0.5, 0.3, d)), 1.0); }`);
+    const tex = (w, h, data) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, w, h, 0, gl.RGBA, gl.FLOAT, data);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); return t; };
+    const fbo = t => { const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return f; };
+    const seed = new Float32Array(AS * AS * 4);   // everyone starts dead, so all are born on the first shape
+    const st = [0, 1].map(() => { const t = tex(AS, AS, seed); return { t, f: fbo(t) }; });
+    const vao = gl.createVertexArray();
+    const resize = () => { const dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr);
+      hud.width = cv.width; hud.height = cv.height; };
+    // the same camera as the shader, so a box sits on its particle
+    const project = p => {
+      const cy = Math.cos(yaw), sy = Math.sin(yaw), cx = Math.cos(R.tilt), sxn = Math.sin(R.tilt);
+      let x = cy * p[0] + sy * p[2], y = p[1], z = -sy * p[0] + cy * p[2];
+      const y2 = cx * y - sxn * z, z2 = sxn * y + cx * z; z = z2 + 3.0; y = y2;
+      const asp = innerWidth / innerHeight, sc = asp >= 1 ? [1 / asp, 1] : [1, asp];
+      return [(x * 2.6 / z * sc[0] * 0.5 + 0.5) * innerWidth, (0.5 - y * 2.6 / z * sc[1] * 0.5) * innerHeight];
+    };
+    // a few live particles are read back from the GPU and tracked with boxes and their screen coordinates
+    const pick = () => {
+      const n = 8, row = new Float32Array(n * 4), y = Math.floor(Math.random() * AS), x0 = Math.floor(Math.random() * (AS - n));
+      gl.bindFramebuffer(gl.FRAMEBUFFER, st[0].f); gl.readPixels(x0, y, n, 1, gl.RGBA, gl.FLOAT, row);
+      const out = []; for (let i = 0; i < n; i++) if (row[i * 4 + 3] > 0.2) out.push({ p: [row[i * 4], row[i * 4 + 1], row[i * 4 + 2]], s: 16 + Math.random() * 26 });
+      if (out.length) marks = out.slice(0, 7);
+    };
+    const drawHud = () => {
+      const d = Math.min(devicePixelRatio || 1, 2); hx.setTransform(d, 0, 0, d, 0, 0); hx.clearRect(0, 0, innerWidth, innerHeight);
+      hx.font = '9px ui-monospace, "SF Mono", Menlo, monospace'; hx.lineWidth = 1;
+      const pts = marks.map(m => ({ ...m, q: project(m.p) })).filter(m => m.q[1] > 60 && m.q[1] < innerHeight - 80);
+      hx.strokeStyle = 'rgba(255,255,255,0.35)'; hx.beginPath();
+      pts.forEach((m, i) => { if (i) { hx.moveTo(pts[i - 1].q[0], pts[i - 1].q[1]); hx.lineTo(m.q[0], m.q[1]); } }); hx.stroke();
+      hx.strokeStyle = 'rgba(255,255,255,0.85)'; hx.fillStyle = 'rgba(255,255,255,0.85)';
+      pts.forEach((m, i) => { const [x, y] = m.q, h = m.s / 2;
+        hx.strokeRect(Math.round(x - h) + 0.5, Math.round(y - h) + 0.5, Math.round(m.s), Math.round(m.s));
+        hx.fillText((x / innerWidth * 100).toFixed(3), x + h + 4, y - h + 8); hx.fillText((y / innerHeight * 100).toFixed(3), x + h + 4, y - h + 18);
+        if (i === 0) { hx.strokeStyle = '#ff3b30'; hx.beginPath(); hx.moveTo(x - 6, y); hx.lineTo(x + 6, y); hx.moveTo(x, y - 6); hx.lineTo(x, y + 6); hx.stroke(); hx.strokeStyle = 'rgba(255,255,255,0.85)'; } });
+    };
+    const loop = now => {
+      raf = 0; if (!running) return;
+      const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016); last = now; time += dt; yaw += R.rot * dt * 6.2832 * 0.25; frameN++;
+      gl.bindVertexArray(vao);
+      gl.viewport(0, 0, AS, AS); gl.bindFramebuffer(gl.FRAMEBUFFER, st[1].f); gl.useProgram(upd.p);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, st[0].t); gl.uniform1i(upd.u.uState, 0);
+      gl.uniform1f(upd.u.uT, time); gl.uniform1f(upd.u.uDt, dt); gl.uniform1f(upd.u.uNs, R.ns); gl.uniform1f(upd.u.uAmp, R.amp);
+      gl.uniform1f(upd.u.uLife, R.life); gl.uniform1f(upd.u.uFlow, R.flow); gl.uniform1f(upd.u.uSeed, (frameN % 1009) * 0.731); gl.uniform1i(upd.u.uShape, R.shape); gl.uniform1f(upd.u.uBoost, boost); boost = Math.max(1, boost * 0.95);
+      gl.drawArrays(gl.TRIANGLES, 0, 3); st.reverse();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height);
+      const bg = neg ? 0 : 1; gl.clearColor(bg, bg, bg, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.useProgram(pts.p); gl.bindTexture(gl.TEXTURE_2D, st[0].t);
+      gl.uniform1i(pts.u.uState, 0); gl.uniform1i(pts.u.uN, AS); gl.uniform1f(pts.u.uYaw, yaw); gl.uniform1f(pts.u.uTilt, R.tilt);
+      gl.uniform1f(pts.u.uAsp, cv.width / cv.height); gl.uniform1f(pts.u.uSize, R.size); gl.uniform1f(pts.u.uDpr, Math.min(devicePixelRatio || 1, 2)); gl.uniform1f(pts.u.uAlpha, R.alpha * (AS === 768 ? 1 : 1.8));
+      // white points add light on black; on white the same points take light away
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.blendEquation(neg ? gl.FUNC_ADD : gl.FUNC_REVERSE_SUBTRACT);
+      gl.drawArrays(gl.POINTS, 0, AS * AS); gl.disable(gl.BLEND); gl.blendEquation(gl.FUNC_ADD);
+      if (frameN % 18 === 1) pick();
+      drawHud();
+      const ms = Math.floor(time * 1000), mm = Math.floor(ms / 60000), ss = Math.floor(ms / 1000) % 60;
+      $('hud-tc').textContent = `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}.${String(ms % 1000).padStart(3, '0')}  ${String(frameN).padStart(6, '0')}`;
+      raf = requestAnimationFrame(loop);
+    };
+    const pad = n => String(n).padStart(4, '0');
+    const fmtDate = t => t ? t.split('-').reverse().join('.') : '';
+    // one reading: a new shape, its numbers on screen, and the next reading scheduled by its strength
+    const set = i => {
+      if (!DATA.length) return;
+      k = ((i % DATA.length) + DATA.length) % DATA.length; const m = DATA[k]; R = ruleOf(m); boost = 10;
+      // 334 CPM is about 1 µSv/h for the LND 7317 tube of the bGeigie, the counter most Safecast readings come from
+      const row = (a, b) => `<dt>${a}</dt><dd>${b}</dd>`;
+      $('hud-data').innerHTML = row('CPM', m.v.toFixed(1)) + row('µSv/h', `≈ ${(m.v / 334).toFixed(3)}`)
+        + row('PLACE', m.p.toUpperCase()) + row('LAT LON', `${m.lat.toFixed(4)}  ${m.lon.toFixed(4)}`) + row('DATE', fmtDate(m.t));
+      $('hud-bin').textContent = Math.round(m.v).toString(2).padStart(12, '0') + '  ' + Math.round(m.lat * 1e4).toString(2).slice(-12);
+      $('hud-n').textContent = `#${pad(k + 1)}  ${R.wait.toFixed(2)} S`;
+
+      clearTimeout(timer); if (running) timer = setTimeout(() => set(k + 1), R.wait * 1000);
+    };
+    fetch(RAD).then(r => r.json()).then(d => { DATA = d.filter(m => m && isFinite(m.v)); const s0 = Math.floor(Math.random() * DATA.length);
+      if (running) set(s0); }).catch(() => {});
+    cv.addEventListener('click', () => set(k + 1));
+    document.addEventListener('keydown', e => {
+      if (!running || e.metaKey || e.ctrlKey || e.altKey || (e.target && e.target.closest && e.target.closest('input, textarea'))) return;
+      if (e.key === ' ') { e.preventDefault(); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else if (cv.requestFullscreen) cv.requestFullscreen().catch(() => {}); return; }
+      if (e.key === 'ArrowRight') { e.preventDefault(); set(k + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); set(k - 1); }
+    });
+    addEventListener('resize', () => { if (running) resize(); });
+    return {
+      start() { if (running) return; running = true; resize(); last = 0; if (DATA.length) set(k < 0 ? Math.floor(Math.random() * DATA.length) : k + 1); raf = requestAnimationFrame(loop); },
+      stop() { running = false; clearTimeout(timer); if (raf) cancelAnimationFrame(raf); raf = 0; },
+    };
+  };
+  const renderPartycles = () => { if (!tx) { try { tx = makeTx(); } catch (e) { console.error(e); } } if (tx) tx.start(); };
+  const stopPartycles = () => { if (tx) tx.stop(); };
+
 
   /* ---------- routing ---------- */
-  const sections = ['index', 'archive', 'experience', 'info', 'contact', 'project', 'deck'].map(id => document.getElementById(id));
+  const sections = ['index', 'partycles', 'experience', 'info', 'contact', 'project', 'deck'].map(id => document.getElementById(id));
   /* ---------- presentation page ---------- */
   let deck = null;
   const stopDeck = () => { if (!deck) return; deck.vids.forEach(v => v.pause()); deck.on = false; };
@@ -1139,12 +1247,13 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
 
   const route = () => {
     const h = location.hash.slice(1) || 'index';
+    if (h === 'archive' || h === 'textures') { location.replace('#partycles'); return; } // old addresses
     const proj = byId[h];
     const deckP = /-deck$/.test(h) && byId[h.slice(0, -5)] && byId[h.slice(0, -5)].deck ? byId[h.slice(0, -5)] : null;
     if (deckP) { sections.forEach(s => s.hidden = s.id !== 'deck'); document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === 'index' ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
       document.body.classList.remove('home'); scrollTo(0, 0); renderDeck(deckP); return; }
     stopDeck();
-    const show = proj ? 'project' : (['archive', 'experience', 'info', 'contact'].includes(h) ? h : 'index');
+    const show = proj ? 'project' : (['partycles', 'experience', 'info', 'contact'].includes(h) ? h : 'index');
     // a project page slides in from the right over whatever was on screen
     const prev = sections.find(s => !s.hidden && s.id !== 'project');
     const slide = proj && !reduce;
@@ -1158,7 +1267,8 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
     const cur = proj ? 'index' : show;
     document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === cur ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     document.body.classList.toggle('home', show === 'index');
-    if (show === 'archive') renderArchive(); else document.querySelectorAll('#tun-world video').forEach(v => v.pause());
+    document.documentElement.classList.toggle('neg', show === 'partycles');   // the whole screen turns negative inside Partycles
+    if (show === 'partycles') renderPartycles(); else stopPartycles();
     if (proj) renderProject(proj); else { showTimers.forEach(clearInterval); document.querySelectorAll('#project-body video').forEach(v => v.pause()); }
     if (show === 'index') size();
     else if (slide && prev) {}
