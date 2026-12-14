@@ -192,6 +192,11 @@ html.neg { --bg: #000000; --fg: #ffffff; --muted: #6e6e6e; --surface: #111111; c
 .wip-row { display: grid; gap: 6px; align-items: start; }
 .wip-row > * { min-width: 0; object-fit: cover; }
 .wip img { display: block; width: 100%; height: auto; }
+.snd { position: relative; }
+.snd video { display: block; width: 100%; height: auto; }
+.snd-b { position: absolute; right: 10px; bottom: 10px; width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgba(0, 0, 0, 0.45); color: #fff; cursor: pointer; }
+.snd-b:hover { background: rgba(0, 0, 0, 0.7); }
+.snd-b .on, .snd-b[aria-pressed="true"] .off { display: none; } .snd-b[aria-pressed="true"] .on { display: inline; }
 .wip video { display: block; width: 100%; height: auto; background: var(--bg); }
 @media (max-width: 640px) { .wip-row { grid-template-columns: minmax(0, 1fr) !important; } }
 .film video { display: block; width: 100%; height: auto; background: var(--bg); }
@@ -506,7 +511,7 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
         [{ text: T('A personal research project, ongoing since 2026. Ginkgo is a lineage of plants about 290 million years old, almost extinct in the wild and saved by people. In every cell of its leaves live the chloroplasts: once free bacteria, now “citizens” of the cell, with a DNA of their own made of 156,988 letters, the plastome. The video moves across scales, and every scale is real data.',
                  'Una ricerca personale, in corso dal 2026. Il Ginkgo è una linea di piante vecchia circa 290 milioni di anni, quasi estinta in natura e salvata dall’uomo. In ogni cellula delle sue foglie vivono i cloroplasti: in origine batteri liberi, oggi “cittadini” della cellula, con un loro DNA di 156.988 lettere, il plastoma. Il video attraversa le scale, e ogni scala è un dato reale.'), c: '1 / 7' }],
         // main pieces: the film, the setup, the stories and the posts
-        [{ video: 'gk/gk-plastoma.mp4', ratio: '16 / 9', c: '1 / 13' }],
+        [{ video: 'gk/gk-plastoma.mp4', ratio: '16 / 9', c: '1 / 13', sound: true }],
         [{ img: 'gk/gk-setup-04.jpg', c: '1 / 13' }],
         { cols: '0.8fr 0.5628fr 0.5628fr', items: [{ img: 'gk/gk-setup-01.jpg' }, { img: 'gk/gk-setup-02.jpg' }, { img: 'gk/gk-setup-03.jpg' }] },
         { cols: '0.5625fr 0.8fr 0.8fr 0.8fr', items: [{ video: 'gk/gk-storie.mp4', ratio: '9 / 16' }, { video: 'gk/gk-wip-01.mp4', ratio: '4 / 5' }, { img: 'gk/gk-post-01.jpg' }, { img: 'gk/gk-post-15.jpg' }] },
@@ -971,6 +976,8 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
         if (it.title) return `<div class="ed-head" style="${st}"><span class="s">${it.title[0]}</span><span>${it.title[1]}</span></div>`;
         if (it.note) return `<div class="s m" style="${st}">${it.note}</div>`;
         if (it.poem) return `<div class="ed-head" style="${st}"><span class="s">${it.head[2]} [${it.head[0]}]</span><p class="poem">${it.poem}</p></div>`;
+        // a video with sound starts muted; a small speaker in the corner turns it on
+        if (it.video && it.sound) return `<div class="snd" style="${st}"><video class="auto" src="${it.video}" autoplay muted loop playsinline preload="auto" style="${it.ratio ? `aspect-ratio: ${it.ratio}; object-fit: cover;` : ''}"></video><button type="button" class="snd-b" aria-pressed="false" aria-label="Audio">${SPK}</button></div>`;
         if (it.video) return `<video class="auto" src="${it.video}" autoplay muted loop playsinline preload="auto" style="${st}${it.ratio ? ` aspect-ratio: ${it.ratio}; object-fit: cover;` : ''}"></video>`;
         if (it.head) return `<div class="ed-head" style="${st}"><span class="s">${it.head[2] || 'Volume'} [${it.head[0]}]</span><span>${it.head[1]}</span></div>`;
         return `<p class="just" style="${st}">${it.text}</p>`;
@@ -991,6 +998,8 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
     startShow();
     playHls(document.getElementById('project-body'));
     document.querySelectorAll('#project-body video.auto').forEach(w => { w.muted = true; w.play().catch(() => {}); });
+    document.querySelectorAll('#project-body .snd-b').forEach(b => { const vid = b.previousElementSibling;
+      b.onclick = () => { vid.muted = !vid.muted; if (!vid.muted) vid.play().catch(() => {}); b.setAttribute('aria-pressed', !vid.muted); }; });
     const v = document.querySelector('#project-body video.lead'); if (v) { v.muted = true; v.play().catch(() => {}); v.onclick = () => v.paused ? v.play() : v.pause(); }
     // films: at the end, back to the first frame and the poster, paused; one part plays at a time
     const fvs = [...document.querySelectorAll('#project-body video.film-v')];
@@ -1025,6 +1034,8 @@ img, video, canvas, .sp { -webkit-user-drag: none; user-select: none; -webkit-us
   });
 
   /* ---------- media helpers ---------- */
+  // speaker icon: crossed when muted, waves when on (switched in CSS by aria-pressed)
+  const SPK = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 6h2.5L8 3v10L4.5 10H2z" fill="currentColor" stroke="none"/><path class="off" d="M10.5 6l4 4M14.5 6l-4 4"/><path class="on" d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6.3 6.3 0 0 1 0 9"/></svg>';
   const nums = n => Array.from({ length: n }, (_, k) => k + 1);
   // light copies for the archive and the cube (th/ mirrors the site); if one is missing the original loads instead
   const TH = s => 'th/' + (/\.mp4$/i.test(s) ? s : s.replace(/\.(png|webp|jpeg)$/i, '.jpg'));
