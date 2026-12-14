@@ -102,6 +102,9 @@ body.listing #cv-ui { visibility: hidden; }
 #project { position: relative; z-index: 5; background: var(--bg); margin: -72px -16px 0; padding: 72px 16px 0; min-height: 100vh; }
 .cube-ctl { display: contents; }
 body.listing .cube-ctl, body.listing #stats, body.listing #coord { visibility: hidden; }
+/* Cube / List only where they act, on the index; the cube itself opens and closes on a click, so no second button */
+body:not(.home) .top .views { visibility: hidden; }
+#toggle { display: none; }
 #list { position: absolute; inset: 0; overflow: auto; padding: 80px 16px 160px; background: var(--bg); }
 
 /* tables */
